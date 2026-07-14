@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: proud-davinci-0b852ce75f-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: proud-davinci-0b852ce75f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

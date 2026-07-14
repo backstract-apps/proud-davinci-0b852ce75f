@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: proud-davinci-0b852ce75f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-2d9378-coll-eb6cf41cf23540f9bc3586c3a0b1b890/ # e.g. /infallible-naveen-... proud-davinci-0b852ce75f/
+  scaleTargetRef:
+    name: proud-davinci-0b852ce75f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: proud-davinci-0b852ce75f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
